@@ -1,6 +1,34 @@
 Welcome to the CoreSample wiki!
 ===============================
 
+This wiki aims to provide quit start in using CpcCore lib from [Coppernic](https://www.coppernic.fr/)
+
+More documentation are available [here](https://coppernic.github.io/)
+
+Build
+-----
+
+**build.gradle**
+
+```groovy
+repositories {
+        //[...]
+        maven { url "https://artifactory.coppernic.fr/artifactory/libs-release" }
+    }
+```
+
+```groovy
+dependencies {
+    implementation(group: 'fr.coppernic.sdk.cpcutils', name: 'CpcUtilsLib', version: '6.12.0', ext: 'aar')
+    implementation(group: 'fr.coppernic.sdk.core', name: 'CpcCore', version: '1.2.0', ext: 'aar') {
+        transitive = true
+    }
+}
+```
+
+ * Last versions of libs can be found in [artifactory](https://artifactory.coppernic.fr/artifactory/webapp/#/home)
+ * `implementation` is a key work of android gradle plugin 3.0.0, if you are using a older plugin, consider using `compile` instead
+
 Hdk
 ---
 
