@@ -1,0 +1,55 @@
+Hdk for C-One
+=============
+
+Don't known what a C-One is ? The answer is [here](https://www.coppernic.fr/pda/c-one/)
+
+Hdk API is designed with [RxJava2](https://github.com/ReactiveX/RxJava)
+
+Use Pins of C-One's expansion port
+----------------------------------
+
+ 1) get a GpioPort instance
+
+```java
+private GpioPort gpioPort;
+
+@Override
+public void onStart() {
+    super.onStart();
+    GpioPort.GpioManager.get()
+        .getGpioSingle(getContext())
+        .observeOn(AndroidSchedulers.mainThread())
+        .subscribe(new Consumer<GpioPort>() {
+            @Override
+            public void accept(GpioPort g) throws Exception {
+                gpioPort = g;
+            }
+        });
+}
+```
+
+ 2) Use it
+
+```java
+RESULT res = gpioPort.setPin1(true)
+```
+
+Observe input pin state
+-----------------------
+
+```java
+//Register an observer to the input state
+Disposable d = GpioPort.observeInputPin4(getContext(), 200, TimeUnit.MILLISECONDS)
+                // Be notified only when value is changing
+                .distinctUntilChanged()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(new Consumer<Boolean>() {
+                    @Override
+                    public void accept(Boolean aBoolean) throws Exception {
+                        //Do something
+                    }
+                });
+//Dispose the observer when you are done
+d.dispose()
+```
+
