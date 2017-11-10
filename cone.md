@@ -5,6 +5,11 @@ Don't known what a C-One is ? The answer is [here](https://www.coppernic.fr/pda/
 
 Hdk API is designed with [RxJava2](https://github.com/ReactiveX/RxJava)
 
+Prerequisites
+-------------
+
+App **CpcSystemServices** at version 2.1.0 or above needs to be installed on device. Please contact Coppernic support team in case of difficulties. 
+
 Use Pins of C-One's expansion port
 ----------------------------------
 
