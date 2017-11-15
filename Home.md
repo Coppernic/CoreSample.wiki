@@ -37,5 +37,9 @@ How to use hdk on :
  * [C-One](cone)
  * [C-izi](cizi)
 
+Settings
+--------
+
+ * [Settings](settings)
 
 
