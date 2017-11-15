@@ -19,8 +19,8 @@ repositories {
 
 ```groovy
 dependencies {
-    implementation(group: 'fr.coppernic.sdk.cpcutils', name: 'CpcUtilsLib', version: '6.12.0', ext: 'aar')
-    implementation(group: 'fr.coppernic.sdk.core', name: 'CpcCore', version: '1.2.0', ext: 'aar') {
+    implementation(group: 'fr.coppernic.sdk.cpcutils', name: 'CpcUtilsLib', version: '6.13.0', ext: 'aar')
+    implementation(group: 'fr.coppernic.sdk.core', name: 'CpcCore', version: '1.3.0', ext: 'aar') {
         transitive = true
     }
 }
