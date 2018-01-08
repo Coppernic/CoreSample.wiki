@@ -6,26 +6,6 @@ Power Mgmt
 * CpcSystemServices > 1.7.4
 * CpcCore > x.x.x
 
-### Build
-
-**build.gradle**
-```groovy
-repositories {
-    mavenCentral()
-    jcenter()
-    maven { url 'https://artifactory.coppernic.fr/artifactory/libs-release' }
-}
-
-
-dependencies {
-// [...]
-    compile(group: 'fr.coppernic.sdk.core', name: 'CpcCore', version: '1.1.1', ext: 'aar') {
-        transitive = true
-    }
-// [...]
-}
-```
-
 ### Setup
 
  * Create a power utils notifier
