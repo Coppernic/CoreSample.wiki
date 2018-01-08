@@ -40,7 +40,8 @@ How to use hdk on :
 Power
 -----
 
- - [power package](power)
+ - [power package](power) <- **new**
+ - [powermgmt package](powermgmt) <- **legacy**
 
 Settings
 --------
