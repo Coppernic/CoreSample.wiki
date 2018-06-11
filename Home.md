@@ -43,9 +43,9 @@ Power
  - [power package](power) <- **new**
  - [powermgmt package](powermgmt) <- **legacy**
 
-Settings
+Others
 --------
 
  * [Settings](settings)
-
+ * [Key Mapping](mapping)
 
