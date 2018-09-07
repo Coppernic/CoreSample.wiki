@@ -1,7 +1,84 @@
 Key Mapping
 ===========
 
-## Get a `KeyMapper` object
+## API from CpcCore 1.8.0 (package `mapping`)
+
+### Get a `Mapper` object
+
+First things to do is getting a `Mapper` object. A connection to a service is needed so getting a reference is done in an asynchronous manner. RxJava is here to help : 
+
+```java
+Mapper.Factory.getKeyMapperSingle(context)
+                 .subscribe(new DisposableSingleObserver<Mapper>() {
+
+            @Override
+            public void onSuccess(Mapper km) {
+                // you can store a reference for a later use 
+                mapper = km;
+            }
+
+            @Override
+            public void onError(Throwable e) {
+                // Handle the error here
+            }
+        });
+```
+
+### Mapping
+
+#### import
+
+```java
+import fr.coppernic.sdk.mapping.Mapper;
+import fr.coppernic.sdk.mapping.Mapper.MappingType;
+
+import static fr.coppernic.sdk.mapping.Mapper.ProgKey.P1;
+import static fr.coppernic.sdk.mapping.Mapper.ProgKey.P2;
+import static fr.coppernic.sdk.mapping.Mapper.ProgKey.P3;
+```
+
+#### Prog keys
+
+Programmable keys value are defined in `Mapper.ProgKey` enum.
+
+#### API
+
+```
+// Remove mapping for button 1
+mapper.remove(P1);
+// Remove mapping for button 2
+mapper.remove(P2);
+// Remove mapping for button 3
+mapper.remove(P3);
+
+// Remove all mapping
+mapper.removeAll();
+
+// Map a key
+mapper.mapKey(P1, KeyEvent.KEYCODE_1);
+mapper.mapKey(P2, KeyEvent.KEYCODE_2);
+mapper.mapKey(P3, KeyEvent.KEYCODE_3);
+
+// Get current mapping
+assertThat(mapper.getKeyMapping(P1), is(KeyEvent.KEYCODE_1));
+assertThat(mapper.getKeyMapping(P2), is(KeyEvent.KEYCODE_2));
+assertThat(mapper.getKeyMapping(P3), is(KeyEvent.KEYCODE_3));
+assertThat(mapper.getMappingType(P1), is(MappingType.KEY));
+assertThat(mapper.getMappingType(P2), is(MappingType.KEY));
+assertThat(mapper.getMappingType(P3), is(MappingType.KEY));
+
+// Map P1 to BARCODE_SCAN
+mapper.mapKey(P1, KeyEvent.KEYCODE_BUTTON_MODE);
+
+// Map a shortcut
+mapper.mapShortcut(P1, context, "com.google.android.youtube");
+assertThat(mapper.getShortcutMapping(P1), is("com.google.android.youtube"));
+assertThat(mapper.getMappingType(P1), is(MappingType.SHORTCUT));
+```
+
+## Old deprecated API (Package `keyremapper`)
+
+### Get a `KeyMapper` object
 
 First things to do is getting a `KeyMapper` object. A connexion to a service needs to be made so getting a reference is done in an asynchronous manner. RxJava is here to help : 
 
@@ -22,15 +99,15 @@ KeyMapper.Factory.getKeyMapperSingle(context)
         });
 ```
 
-## Mapping
+### Mapping
 
 Mapping to a shortcut is not well supported so we won't talk about it here. 
 
-### Prog keys
+#### Prog keys
 
 Programmable keys value are defined in `KeyDefines` class. 
 
-#### C-One
+##### C-One
 
 `KeyDefines` class is in `fr.coppernic.sdk.keyremapper.cone` package
 
@@ -38,7 +115,7 @@ Programmable keys value are defined in `KeyDefines` class.
  * `KeyDefines.PROGKEY2` corresponds to programmable button 2
  * `KeyDefines.PROGKEY3` corresponds to programmable button 3
 
-#### C-five
+##### C-five
 
 `KeyDefines` class is in `fr.coppernic.sdk.keyremapper.cfive` package
 
@@ -46,14 +123,14 @@ Programmable keys value are defined in `KeyDefines` class.
  * `KeyDefines.KEY_CODE_P2` corresponds to programmable button 2
  * `KeyDefines.KEY_CODE_P3` corresponds to programmable button 3
 
-### Remove current mapping
+#### Remove current mapping
 
 ```
 // Remove mapping for button 1
 keyMapper.removeMapping(KeyDefines.KEY_CODE_P1);
 ```
 
-### Map a key
+#### Map a key
 
 ```
 keyMapper.mapKey(KeyDefines.KEY_CODE_P1, KeyDefines.KEY_0 /*or whatever you want*/ );
