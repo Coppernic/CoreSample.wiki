@@ -75,6 +75,22 @@ mapper.mapShortcut(P1, context, "com.google.android.youtube");
 assertThat(mapper.getShortcutMapping(P1), is("com.google.android.youtube"));
 assertThat(mapper.getMappingType(P1), is(MappingType.SHORTCUT));
 ```
+### Special Case for Barcode
+
+#### C-One²
+
+API is stable from OS v20180907
+
+- Map a key to BARCODE_SCAN : `mapper.mapKey(P1, 293)`
+- Get the BARCODE_SCAN value : `assertThat(mapper.getKeyMapping(P1), is(293));`
+
+#### C-five
+
+- OS v20171117
+  - `mapper.getKeyMapping()` is not working well
+- OS v20180709
+  - Map a key to BARCODE_SCAN : `mapper.mapKey(P1, 293)`
+  - Get the BARCODE_SCAN value : `assertThat(mapper.getKeyMapping(P1), is(KeyEvent.KEYCODE_BUTTON_MODE));`
 
 ## Old deprecated API (Package `keyremapper`)
 
