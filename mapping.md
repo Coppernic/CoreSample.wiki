@@ -3,6 +3,11 @@ Key Mapping
 
 ## API from CpcCore 1.8.0 (package `mapping`)
 
+This API is made to work on all Coppernic's products (Currently C-One, C-five and C-One²), and on all OS.
+But you have to keep in mind that this API uses different internal API under the hood that can have some limitations.
+
+For instance, to get the actual mapping value on C-five, you need to have at least the OS version v20180709.
+
 ### Get a `Mapper` object
 
 First things to do is getting a `Mapper` object. A connection to a service is needed so getting a reference is done in an asynchronous manner. RxJava is here to help : 
