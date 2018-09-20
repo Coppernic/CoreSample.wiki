@@ -79,6 +79,9 @@ mapper.mapKey(P1, KeyEvent.KEYCODE_BUTTON_MODE);
 mapper.mapShortcut(P1, context, "com.google.android.youtube");
 assertThat(mapper.getShortcutMapping(P1), is("com.google.android.youtube"));
 assertThat(mapper.getMappingType(P1), is(MappingType.SHORTCUT));
+
+//When you are done with mapper object
+mapper.close();
 ```
 ### Special Case for Barcode
 
