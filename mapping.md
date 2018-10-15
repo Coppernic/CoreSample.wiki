@@ -8,6 +8,11 @@ But you have to keep in mind that this API uses different internal API under the
 
 For instance, to get the actual mapping value on C-five, you need to have at least the OS version v20180709.
 
+This API is fully implemented on : 
+
+  - C-five OS v20180928
+  - C-One² OS v20180907
+
 ### Get a `Mapper` object
 
 First things to do is getting a `Mapper` object. A connection to a service is needed so getting a reference is done in an asynchronous manner. RxJava is here to help : 
@@ -73,7 +78,7 @@ assertThat(mapper.getMappingType(P2), is(MappingType.KEY));
 assertThat(mapper.getMappingType(P3), is(MappingType.KEY));
 
 // Map P1 to BARCODE_SCAN
-mapper.mapKey(P1, KeyEvent.KEYCODE_BUTTON_MODE);
+mapper.mapKey(P1, MapperUtils.getBarcodeMappingKeyCode());
 
 // Map a shortcut
 mapper.mapShortcut(P1, context, "com.google.android.youtube");
@@ -89,8 +94,8 @@ mapper.close();
 
 API is stable from OS v20180907
 
-- Map a key to BARCODE_SCAN : `mapper.mapKey(P1, 293)`
-- Get the BARCODE_SCAN value : `assertThat(mapper.getKeyMapping(P1), is(293));`
+- Map a key to BARCODE_SCAN : `mapper.mapKey(P1, MapperUtils.getBarcodeMappingKeyCode())`
+- Get the BARCODE_SCAN value : `assertThat(mapper.getKeyMapping(P1), is(MapperUtils.getBarcodeMappingKeyCode()));`
 
 #### C-five
 
@@ -99,6 +104,9 @@ API is stable from OS v20180907
 - OS v20180709
   - Map a key to BARCODE_SCAN : `mapper.mapKey(P1, 293)`
   - Get the BARCODE_SCAN value : `assertThat(mapper.getKeyMapping(P1), is(KeyEvent.KEYCODE_BUTTON_MODE));`
+- OS v20180928
+  - Map a key to BARCODE_SCAN : `mapper.mapKey(P1, MapperUtils.getBarcodeMappingKeyCode())`
+  - Get the BARCODE_SCAN value : `assertThat(mapper.getKeyMapping(P1), is(MapperUtils.getBarcodeMappingKeyCode()));`
 
 ## Old deprecated API (Package `keyremapper`)
 
