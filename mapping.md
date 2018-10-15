@@ -41,6 +41,7 @@ Mapper.Factory.getKeyMapperSingle(context)
 ```java
 import fr.coppernic.sdk.mapping.Mapper;
 import fr.coppernic.sdk.mapping.Mapper.MappingType;
+import fr.coppernic.sdk.mapping.utils.MapperUtils;
 
 import static fr.coppernic.sdk.mapping.Mapper.ProgKey.P1;
 import static fr.coppernic.sdk.mapping.Mapper.ProgKey.P2;
