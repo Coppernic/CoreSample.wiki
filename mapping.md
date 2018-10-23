@@ -13,6 +13,8 @@ This API is fully implemented on :
   - C-five OS v20180928
   - C-One² OS v20180907
 
+All other OS and C-One are also supported but it may have some limitation. Please test API you need and contact Coppernic's support if you need help.
+
 ### Get a `Mapper` object
 
 First things to do is getting a `Mapper` object. A connection to a service is needed so getting a reference is done in an asynchronous manner. RxJava is here to help : 
